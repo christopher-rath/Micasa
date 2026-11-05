@@ -130,7 +130,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <SplashScreen Include="Micasa_Icon.ico" />
+    <SplashScreen Include="Micasa_Icon.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </SplashScreen>
   </ItemGroup>
 
   <ItemGroup>
