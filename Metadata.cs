@@ -30,7 +30,7 @@ namespace Micasa
     /// Unfortunately, the BitmapMetadata class does not contain comprehensive documentation, and
     /// often the only source of information is one of the generative AI bots (e.g, MS Copilot).
     /// </summary>
-    internal class Metadata
+    internal sealed class Metadata
     {
         private static string _imgFl;
 

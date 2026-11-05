@@ -23,7 +23,7 @@ namespace Micasa.Dialogs
             InitializeComponent();
         }
 
-        private class PropertyItem
+        private sealed class PropertyItem
         {
             public string Property { get; set; }
             public string Value { get; set; }
