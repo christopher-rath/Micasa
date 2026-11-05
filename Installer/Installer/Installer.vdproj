@@ -254,7 +254,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:Micasa"
         "ProductCode" = "8:{F33C785A-2A94-4545-A6D7-58BF5F29CEF9}"
-        "PackageCode" = "8:{3AAEAD11-835E-47E6-BE36-B9EFFBE1F72F}"
+        "PackageCode" = "8:{FA3DC86C-20E7-400A-A13C-D863144CEDF1}"
         "UpgradeCode" = "8:{1541481B-7EC6-42D2-A9DF-033F8FE92D77}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"
@@ -265,11 +265,11 @@
         "Manufacturer" = "8:Thought-Sight Consulting"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:https://thoughtsight.com/"
-        "Title" = "8:Micassa"
-        "Subject" = "8:Micassa -- your photo home."
+        "Title" = "8:Micasa"
+        "Subject" = "8:Micasa -- your photo home."
         "ARPCONTACT" = "8:Thought-Sight Consulting"
         "Keywords" = "8:"
-        "ARPCOMMENTS" = "8:Micassa -- your photo home."
+        "ARPCOMMENTS" = "8:Micasa -- your photo home."
         "ARPURLINFOABOUT" = "8:https://thoughtsight.com/"
         "ARPPRODUCTICON" = "8:_BFA92819E8814FFA909556419DB98710"
         "ARPIconIndex" = "3:0"
@@ -901,7 +901,7 @@
             }
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_56168AE012D7445CBFFFD1057302EEC7"
             {
-            "SourcePath" = "8:..\\..\\obj\\Debug\\net7.0-windows\\apphost.exe"
+            "SourcePath" = "8:..\\..\\obj\\Debug\\net9.0-windows10.0.26100.0\\apphost.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_8DEA7469E4F74CCC9874AE243B8AF8A1"
@@ -1041,7 +1041,7 @@
             }
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_7B0815A5B1C94C2392C356A0DED816FF"
             {
-            "SourcePath" = "8:..\\..\\obj\\Debug\\net7.0-windows\\Micasa.dll"
+            "SourcePath" = "8:..\\..\\obj\\Debug\\net9.0-windows10.0.26100.0\\Micasa.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_8DEA7469E4F74CCC9874AE243B8AF8A1"
@@ -1209,7 +1209,7 @@
             }
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_CB8527720F6342888B0CF23A62AA8075"
             {
-            "SourcePath" = "8:..\\..\\obj\\Debug\\net7.0-windows\\apphost.exe"
+            "SourcePath" = "8:..\\..\\obj\\Debug\\net9.0-windows10.0.26100.0\\apphost.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_8DEA7469E4F74CCC9874AE243B8AF8A1"
@@ -1237,7 +1237,7 @@
             }
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_D69A899B95664559A7DC1E95BAC67917"
             {
-            "SourcePath" = "8:..\\..\\obj\\Debug\\net7.0-windows\\Micasa.dll"
+            "SourcePath" = "8:..\\..\\obj\\Debug\\net9.0-windows10.0.26100.0\\Micasa.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_8DEA7469E4F74CCC9874AE243B8AF8A1"
