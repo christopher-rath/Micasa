@@ -11,6 +11,9 @@
 using System;
 using System.Text;
 
+// Suppress Intellicode warnings that we don't want to fix because they are in an external library.
+#pragma warning disable CA2251 // Non-serializable fields should not be visible
+
 namespace ExifLibrary
 {
     /// <summary>

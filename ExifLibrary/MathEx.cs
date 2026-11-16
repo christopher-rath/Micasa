@@ -11,6 +11,14 @@
 using System;
 using System.Text;
 
+// Suppress Intellicode warnings that we don't want to fix because they are in an external library.
+#pragma warning disable CA1711 // Identifiers should not have incorrect suffix
+#pragma warning disable CA1036 // Override methods on comparable types
+#pragma warning disable CA1305 // Specify IFormatProvider
+#pragma warning disable CA1830 // Prefer the 'StringBuilder.Append(char)' method over 'StringBuilder.Append(string)' when called with a single character
+#pragma warning disable CA1507 // Use nameof in place of string
+#pragma warning disable CA1510 // Use 'StringComparison.Ordinal' when comparing strings
+
 namespace ExifLibrary
 {
     /// <summary>

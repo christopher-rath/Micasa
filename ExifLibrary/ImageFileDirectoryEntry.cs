@@ -12,6 +12,10 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
+// Suppress Intellicode warnings that we don't want to fix because they are in an external library.
+#pragma warning disable CA1051 // Do not declare visible instance fields
+#pragma warning disable CA1507 // Use nameof in place of string
+
 namespace ExifLibrary
 {
     /// <summary>

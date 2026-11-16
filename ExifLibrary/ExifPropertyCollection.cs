@@ -12,6 +12,10 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
+// Suppress Intellicode warnings that we don't want to fix because they are in an external library.
+#pragma warning disable CA1715 // Identifiers should have correct prefix
+#pragma warning disable CA1200 // Avoid using cref tags with a prefix
+
 namespace ExifLibrary
 {
     /// <summary>

@@ -10,6 +10,10 @@
 #endregion
 using System;
 
+// Suppress Intellicode warnings that we don't want to fix because they are in an external library.
+#pragma warning disable CA2263 // Operator overloads have named alternates
+#pragma warning disable CA1305 // Specify IFormatProvider
+
 namespace ExifLibrary
 {
     public static class ExifTagFactory

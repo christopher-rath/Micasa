@@ -11,6 +11,9 @@
 using System;
 using System.Text;
 
+// Suppress Intellicode warnings that we don't want to fix because they are in an external library.
+#pragma warning disable CA1861 // Prefer 'IFormatProvider' overloads
+
 namespace ExifLibrary
 {
     /// <summary>

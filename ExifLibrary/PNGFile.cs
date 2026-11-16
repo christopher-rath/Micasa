@@ -13,6 +13,12 @@ using System.Collections.Generic;
 using System.Text;
 using System.IO;
 
+// Suppress Intellicode warnings that we don't want to fix because they are in an external library.
+#pragma warning disable CA1825 // Avoid zero-length array allocations
+#pragma warning disable CA1822 // Mark members as static
+#pragma warning disable CA2251 // Use 'Span<T>' instead of 'Memory<T>' for non-async methods
+
+
 namespace ExifLibrary
 {
     /// <summary>

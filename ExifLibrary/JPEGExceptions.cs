@@ -12,6 +12,9 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
+// Suppress Intellicode warnings that we don't want to fix because they are in an external library.
+#pragma warning disable CA1710 // Identifiers should have correct suffix
+
 namespace ExifLibrary
 {
     /// <summary>

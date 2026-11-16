@@ -12,6 +12,10 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
+// Suppress Intellicode warnings that we don't want to fix because they are in an external library.
+#pragma warning disable CA1825 // Avoid zero-length array allocations
+#pragma warning disable CA1305 // Specify IFormatProvider
+
 namespace ExifLibrary
 {
     /// <summary>
