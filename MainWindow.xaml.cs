@@ -674,7 +674,8 @@ namespace Micasa
             Instance.tbMeteringMode.Text = string.Empty;
             Instance.tbExposureProgram.Text = string.Empty;
             Instance.tbColorSpace.Text = string.Empty;
-            Instance.tbThumbnailHdr.Text = string.Empty;
+            Instance.tbThumbnailHdr.Text = Constants.sMcThumbnailHdr;
+            Instance.imgThumbnail.Source = null;
             Instance.tbJPEGQuality.Text = string.Empty;
             Instance.tbUniqueID.Text = string.Empty;
             Instance.tbXResolution.Text = string.Empty;
@@ -1719,9 +1720,11 @@ namespace Micasa
 
     public static class Constants
     {
-        public const string sMcAppName = @"Micasa";
-
 #pragma warning disable CA1707 // Identifiers should not contain underscores
+        public const string sMcAppName = @"Micasa";
+        // MainWindow Strings
+        public const string sMcThumbnailHdr = @"Thumbnail (w x h pixels)";
+
         // Main Micasa .INI file -- Section: File Types
         public const string sMcFT_Section = @"File Types";
         public const string sMcFT_Avi = @".avi";
