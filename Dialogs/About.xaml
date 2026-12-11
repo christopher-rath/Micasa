@@ -16,7 +16,8 @@
         mc:Ignorable="d"
         ResizeMode="NoResize" 
         SizeToContent="WidthAndHeight"
-        Title="About Micasa">
+        Title="About Micasa"
+        PreviewKeyDown="Window_PreviewKeyDown">
     
     <Grid>
         <Grid.RowDefinitions>

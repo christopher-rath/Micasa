@@ -67,6 +67,16 @@ namespace Micasa
             e.Handled = true;
         }
 
+        /// <summary>
+        /// Codebehind in support of the PreviewKeyDown event for the window.
+        /// </summary>
+        /// <param name="sender">The object that raised the event.</param>
+        /// <param name="e">The event data for the KeyDown event.</param>
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            rtbAboutText.HandlePreviewKeys(sender, e);
+        }
+
         private void OK_Click(object sender, RoutedEventArgs e) => Close();
     }
 }

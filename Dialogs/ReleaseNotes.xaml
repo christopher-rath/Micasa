@@ -16,7 +16,8 @@
         mc:Ignorable="d"
         ResizeMode="NoResize" 
         SizeToContent="WidthAndHeight"
-        Title="Micasa Release Notes">
+        Title="Micasa Release Notes"
+        PreviewKeyDown="Window_PreviewKeyDown">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -24,8 +25,8 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <RichTextBox x:Name="rtbAboutText" HorizontalAlignment="Left" Height="266.6" Margin="5,0,10.6,0"  Grid.Row="0"
-                     VerticalAlignment="Top" Width="750" BorderThickness="0" IsReadOnly="True"
+        <RichTextBox x:Name="rtbReleaseNotesText" HorizontalAlignment="Left" Height="267" Margin="7,0,0,0"
+                     VerticalAlignment="Center" Width="750" BorderThickness="0" IsReadOnly="True"
                      VerticalScrollBarVisibility="Auto" >
             <FlowDocument>
                 <Paragraph>

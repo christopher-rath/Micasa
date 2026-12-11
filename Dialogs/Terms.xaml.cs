@@ -10,6 +10,7 @@
 using RichTextBoxExtensions;
 using System.IO;
 using System.Windows;
+using System.Windows.Input;
 
 namespace Micasa
 {
@@ -31,12 +32,26 @@ namespace Micasa
             }
             catch
             {
-                licenseStr = @"Unexpected error reading About string from '" + termsStrFlPath + "'.";
+                licenseStr = @"Unexpected error reading License string from '" + termsStrFlPath + "'.";
             }
 
             licenseStr = licenseStr.Replace(Constants.sVersionToRepl, Constants.sMcVersion);
             licenseStr = licenseStr.Replace(Constants.sPlatformToRepl, Constants.sMcPlatform);
             rtbLicense.SetRtf(licenseStr.Replace(Constants.sCopyrightToRepl, Constants.sMcCopyright));
+        }
+
+        /// <summary>
+        /// Codebehind in support of the PreviewKeyDown event for the window.
+        /// </summary>
+        /// <remarks>
+        /// When the Space key is pressed, it scrolls the License text down one page and marks 
+        /// the event as handled.
+        /// </remarks>
+        /// <param name="sender">The object that raised the event.</param>
+        /// <param name="e">The event data for the KeyDown event.</param>
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+                rtbLicense.HandlePreviewKeys(sender, e);
         }
 
         private void OK_Click(object sender, RoutedEventArgs e) => Close();
