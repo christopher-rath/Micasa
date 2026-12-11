@@ -183,14 +183,15 @@ namespace RichTextBoxExtensions
         /// <param name="e">The key event arguments for the preview key input.</param>
         public static void HandlePreviewKeys(this RichTextBox rtbCtrl, object sender, KeyEventArgs e)
         {
-            if ((e.Key == Key.Space) || (e.Key == Key.PageDown)
-                || ((e.Key == Key.V) && (Keyboard.Modifiers == ModifierKeys.Control)))
+            var key = e.Key == Key.System ? e.SystemKey : e.Key;
+            if ((key == Key.Space) || (key == Key.PageDown)
+                || ((key == Key.V) && (Keyboard.Modifiers == ModifierKeys.Control)))
             {
                 rtbCtrl.PageDown();
                 e.Handled = true;
             }
-            else if ((e.Key == Key.PageUp)
-                || ((e.Key == Key.V) && (Keyboard.Modifiers == ModifierKeys.Alt)))
+            else if ((key == Key.PageUp)
+                || ((key == Key.V) && (Keyboard.Modifiers == ModifierKeys.Alt)))
             {
                 rtbCtrl.PageUp();
                 e.Handled = true;
