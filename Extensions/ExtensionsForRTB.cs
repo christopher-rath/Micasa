@@ -16,6 +16,7 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
+using System.Windows.Input;
 
 namespace RichTextBoxExtensions
 {
@@ -167,6 +168,32 @@ namespace RichTextBoxExtensions
                 reader.Position = 0;
                 rtbCtrl.SelectAll();
                 rtbCtrl.Selection.Load(reader, DataFormats.Rtf);
+            }
+        }
+
+        /// <summary>
+        /// Handles preview key input to scroll a rich text box down or up.
+        /// </summary>
+        /// <remarks>
+        /// The Space key scrolls the About text down one page, page-down and
+        /// page-up are also supported, in addition to the Emacs equivalents.
+        /// </remarks>
+        /// <param name="rtbCtrl">The rich text box that receives the page navigation.</param>
+        /// <param name="sender">The object that raised the preview key event.</param>
+        /// <param name="e">The key event arguments for the preview key input.</param>
+        public static void HandlePreviewKeys(this RichTextBox rtbCtrl, object sender, KeyEventArgs e)
+        {
+            if ((e.Key == Key.Space) || (e.Key == Key.PageDown)
+                || ((e.Key == Key.V) && (Keyboard.Modifiers == ModifierKeys.Control)))
+            {
+                rtbCtrl.PageDown();
+                e.Handled = true;
+            }
+            else if ((e.Key == Key.PageUp)
+                || ((e.Key == Key.V) && (Keyboard.Modifiers == ModifierKeys.Alt)))
+            {
+                rtbCtrl.PageUp();
+                e.Handled = true;
             }
         }
     }
