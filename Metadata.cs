@@ -28,7 +28,8 @@ namespace Micasa
     /// For the BitmapMetadata class documentation, see: 
     /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.media.imaging.bitmapmetadata
     /// Unfortunately, the BitmapMetadata class does not contain comprehensive documentation, and
-    /// often the only source of information is one of the generative AI bots (e.g, MS Copilot).
+    /// often the only source of information is one of the generative AI bots (e.g, MS Copilot)
+    /// that has read the .NET source code.
     /// </summary>
     internal sealed class Metadata
     {
@@ -1184,12 +1185,12 @@ namespace Micasa
             }
         }
 
-        /// <summary>
-        /// Clone the BitmapDecoder into a BitmapEncoder, and return it.
-        /// </summary>
-        /// <param name="decoder">The BitmapDecoder to clone.</param>
-        /// <returns>A JpegBitmapEncoder containing the cloned JPEG image.</returns>
-        private static JpegBitmapEncoder JpegGetEncoderFromDecoder(JpegBitmapDecoder decoder)
+    /// <summary>
+    /// Clone the BitmapDecoder into a BitmapEncoder, and return it.
+    /// </summary>
+    /// <param name="decoder">The BitmapDecoder to clone.</param>
+    /// <returns>A JpegBitmapEncoder containing the cloned JPEG image.</returns>
+    private static JpegBitmapEncoder JpegGetEncoderFromDecoder(JpegBitmapDecoder decoder)
         {
             JpegBitmapEncoder encoder = new JpegBitmapEncoder();
             try
