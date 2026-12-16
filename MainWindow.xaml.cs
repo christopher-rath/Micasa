@@ -974,10 +974,31 @@ namespace Micasa
         }
 
         // LocateOnDiskCmd
-        private void LocateOnDiskCmdCanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = false;
+        private void LocateOnDiskCmdCanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
 
         private void LocateOnDiskCmdExecuted(object sender, ExecutedRoutedEventArgs e)
         {
+            // Determine if a photo is selected in the lbMainWindowPhotos Listbox.  If no photo
+            // is selected, then show in information message box and exit; otherwise, open the
+            // folder that contains the photo and select the file in the Windows Explorer.
+            var selectedImage = lbMainWindowPhotos.SelectedItem;
+            if (selectedImage == null)
+            {
+                MessageBox.Show("No photo selected.");
+            }
+            else
+            {
+                var filename = new Uri(selectedImage.ToString()).LocalPath;
+                string folderPath = Path.GetDirectoryName(filename);
+                if (Directory.Exists(folderPath))
+                {
+                    Process.Start("explorer.exe", $"/select, {filename}");
+                }
+                else
+                {
+                    MessageBox.Show($"Folder does not exist: {folderPath}");
+                }
+            }
         }
 
         // MoveCmd
