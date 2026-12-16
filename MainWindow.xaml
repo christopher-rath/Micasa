@@ -333,7 +333,7 @@
                        TextTrimming="CharacterEllipsis" IsEnabled="False" />
             <StackPanel x:Name="spMWPhotoZoomCtrl" Orientation="Horizontal" HorizontalAlignment="Right"
                         Margin="0,0,5,0">
-                <Label Content="Zoom:" FontSize="11" Margin="0,0,-2,0" 
+                <Label Content="_Zoom:" FontSize="11" Margin="0,0,-2,0" 
                        HorizontalAlignment="Right" HorizontalContentAlignment="Right" OpacityMask="White" />
                 <Slider x:Name="slMWPhotoZoom" Width="100" Height="20" Minimum="10" Maximum="1000" Value="100" TickFrequency="10" 
                         IsSnapToTickEnabled="True" Background="{x:Null}" BorderBrush="{x:Null}" Margin="0,0,0,0" />
@@ -421,7 +421,9 @@
                     Source="/Micasa;component/Resources/Micasa_Icon.png" >
                 <Image.ContextMenu>
                     <ContextMenu>
-                    <MenuItem Header="P_roperties"
+                        <MenuItem Header="_Locate on Disk"
+                                          Command="{x:Static local:MainWindow.LocateOnDiskCmd}"/>
+                        <MenuItem Header="P_roperties"
                                           Command="{x:Static local:MainWindow.PropertiesCmd}"/>
                     </ContextMenu>
                 </Image.ContextMenu>
@@ -442,9 +444,9 @@
         <!-- Margin="left,top,right,bottom"-->
         <TabControl x:Name="InfoTabs" Grid.Row="1" Grid.RowSpan="2" Grid.Column="2" HorizontalAlignment="Right" 
                     Width="280" Margin="0,0,0,0" GotFocus="InfoTabs_GotFocus" >
-            <TabItem Header="People" x:Name="MWRtPeopleTab" >
+            <TabItem Header="_People" x:Name="MWRtPeopleTab" >
             </TabItem>
-            <TabItem Header="Details" x:Name="MWDetailsTab" VerticalAlignment="Bottom" >
+            <TabItem Header="Detail_s" x:Name="MWDetailsTab" VerticalAlignment="Bottom" >
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
                     <StackPanel Width="250">
                         <TextBlock Text="DETAILS" FontWeight="Bold" Margin="0,0,0,0"
@@ -847,7 +849,7 @@
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
-            <TabItem Header="Map" x:Name="MWMapTab" >
+            <TabItem Header="_Map" x:Name="MWMapTab" >
             </TabItem>
         </TabControl>
 
