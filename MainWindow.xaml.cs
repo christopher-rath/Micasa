@@ -1073,13 +1073,6 @@ namespace Micasa
         {
         }
 
-        // PrivacyCmd
-        private void PrivacyCmdCanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = false;
-
-        private void PrivacyCmdExecuted(object sender, ExecutedRoutedEventArgs e)
-        {
-        }
-
         // PropertiesCmd
         private void PropertiesCmdCanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
 
