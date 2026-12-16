@@ -33,7 +33,12 @@ namespace Micasa
     /// </summary>
     internal sealed class Metadata
     {
+        private static BitmapSource _img;
         private static string _imgFl;
+        private static FileStream _mdFs;
+        private static BitmapDecoder _mdBmDc;
+        private static BitmapMetadata _mdBmFrm;
+        private static BitmapMetadata _mdProp;
 
         /// <summary>
         /// Constructor for the Metadata class.
@@ -43,6 +48,21 @@ namespace Micasa
         {
             // Initialize the image file path.
             _imgFl = imgFl;
+
+            // Initialize the metadata access variables.
+            try
+            {
+                _mdFs = new FileStream(_imgFl, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+                _mdBmDc = BitmapDecoder.Create(_mdFs, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.Default);
+                _mdBmFrm = (BitmapMetadata)_mdBmDc.Frames[0].Metadata;
+                _img = BitmapFrame.Create(_mdFs);
+                _mdProp = (BitmapMetadata)_img.Metadata;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(string.Format(CultureInfo.InvariantCulture, "Metadata: {0}", ex.Message),
+                    "Micasa Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         /// <summary>
@@ -62,24 +82,6 @@ namespace Micasa
 
             if (MiMdSupportedImg(_imgFl))
             {
-                FileStream _imgFs;
-                BitmapSource _img;
-                BitmapMetadata _mdProp;
-
-                // Initialize the metadata access variables.
-                try
-                {
-                    _imgFs = File.OpenRead(_imgFl);
-                    _img = BitmapFrame.Create(_imgFs);
-                    _mdProp = (BitmapMetadata)_img.Metadata;
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(string.Format(CultureInfo.InvariantCulture, "GetCaptionFromImage: {0}", ex.Message),
-                        "Micasa Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    _mdProp = null;
-                }
-
                 try
                 {
                     if (_mdProp != null)
@@ -129,24 +131,6 @@ namespace Micasa
             }
             else
             {
-                FileStream _mdFs;
-                BitmapDecoder _mdBmDc;
-                BitmapMetadata _mdBmMd;
-
-                // Initialize the metadata access variables.
-                try
-                {
-                    _mdFs = new FileStream(_imgFl, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-                    _mdBmDc = BitmapDecoder.Create(_mdFs, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.Default);
-                    _mdBmMd = (BitmapMetadata)_mdBmDc.Frames[0].Metadata;
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(string.Format(CultureInfo.InvariantCulture, "Metadata: {0}", ex.Message),
-                        "Micasa Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    return string.Empty;
-                }
-
                 try
                 {
                     // Initialize the EXIF file environment variable.
@@ -157,7 +141,7 @@ namespace Micasa
                         case Tagnames.CaptionTagNm:
                             return GetCaptionFromImage();
                         case Tagnames.PixelXDimensionNm:
-                            object xDimValue = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=40962}"); // PixelXDimension
+                            object xDimValue = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=40962}"); // PixelXDimension
                             if (xDimValue == null)
                             {
                                 return string.Empty;
@@ -173,7 +157,7 @@ namespace Micasa
                                 return $"{xDimValue}";
                             }
                         case Tagnames.PixelYDimensionNm:
-                            object yDimValue = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=40963}"); // PixelYDimension
+                            object yDimValue = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=40963}"); // PixelYDimension
                             if (yDimValue == null)
                             {
                                 return string.Empty;
@@ -246,7 +230,7 @@ namespace Micasa
                                 return string.Empty;
                             }
                         case Tagnames.DateTimeDigitizedNm:
-                            object dateTimeDigitizedValue = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=36867}"); // DateTimeDigitized
+                            object dateTimeDigitizedValue = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=36867}"); // DateTimeDigitized
                             if (dateTimeDigitizedValue == null)
                             {
                                 return string.Empty;
@@ -293,7 +277,7 @@ namespace Micasa
                                 return string.Empty;
                             }
                         case Tagnames.FlashNm:
-                            object flashValue = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=37385}"); // Flash
+                            object flashValue = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=37385}"); // Flash
                             if (flashValue == null)
                             {
                                 return string.Empty;
@@ -306,7 +290,7 @@ namespace Micasa
                             // Neither the EXIF Library nor the BitmapMetadata class return a value to
                             // this query.  For the time being, the EXIF Library code has been left intact
                             // and the BitmapMetadata class code left in the comment block, below.
-                            object lensMakerValue = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=42034}"); // LensMake
+                            object lensMakerValue = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=42034}"); // LensMake
                             if (lensMakerValue == null)
                             {
                                 return string.Empty;
@@ -335,7 +319,7 @@ namespace Micasa
                             {
                                 return string.Empty;
                             }
-                            //object lensModelValue = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=42036}"); // LensModel
+                            //object lensModelValue = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=42036}"); // LensModel
                             //if (lensModelValue == null)
                             //{
                             //    return string.Empty;
@@ -504,7 +488,7 @@ namespace Micasa
                                 return string.Empty;
                             }
                         case Tagnames.SubjectDistanceNm:
-                            object distanceValue = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=37383}"); // SubjectDistance
+                            object distanceValue = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=37383}"); // SubjectDistance
                             if (distanceValue == null)
                             {
                                 return string.Empty;
@@ -526,12 +510,12 @@ namespace Micasa
                         // for the new tags (PhotographicSensitivity & SensitivityType), if they
                         // don't exist then we look for the old tag (ISOSpeedRatings).
                         case Tagnames.ISONm:
-                            object isoValue = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=34855}"); // PhotographicSensitivity (ISO)
-                            object sensitivityType = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=34864}"); // SensitivityType
+                            object isoValue = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=34855}"); // PhotographicSensitivity (ISO)
+                            object sensitivityType = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=34864}"); // SensitivityType
 
                             if (isoValue == null && sensitivityType == null)
                             {
-                                isoValue = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=34867}"); // ISOSpeedRatings
+                                isoValue = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=34867}"); // ISOSpeedRatings
                                 isoValue ??= string.Empty;
                             }
                             else
@@ -545,7 +529,7 @@ namespace Micasa
                             }
                             return $"{isoValue}";
                         case Tagnames.WhiteBalanceNm:
-                            object whiteBalanceValue = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=41987}"); // WhiteBalance
+                            object whiteBalanceValue = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=41987}"); // WhiteBalance
                             if (whiteBalanceValue == null)
                             {
                                 return string.Empty;
@@ -555,7 +539,7 @@ namespace Micasa
                                 return DecodeWhiteBalance($"{whiteBalanceValue}");
                             }
                         case Tagnames.MeteringModeNm:
-                            object meteringModeValue = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=37383}"); // MeteringMode
+                            object meteringModeValue = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=37383}"); // MeteringMode
                             if (meteringModeValue == null)
                             {
                                 return string.Empty;
@@ -565,7 +549,7 @@ namespace Micasa
                                 return DecodeMeteringMode($"{meteringModeValue}");
                             }
                         case Tagnames.ExposureProgramNm:
-                            object exposureProgramValue = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=34850}"); // ExposureProgram
+                            object exposureProgramValue = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=34850}"); // ExposureProgram
                             if (exposureProgramValue == null)
                             {
                                 return string.Empty;
@@ -833,7 +817,7 @@ namespace Micasa
                                 return string.Empty;
                             }
                         case Tagnames.MakerNoteNm:
-                            object makerNoteValue = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=37500}"); // MakerNote
+                            object makerNoteValue = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=37500}"); // MakerNote
                             if (makerNoteValue == null)
                             { 
                                 return string.Empty; 
@@ -843,7 +827,7 @@ namespace Micasa
                                 return $"{makerNoteValue}";
                             }
                         case Tagnames.UserCommentNm:
-                            object userCommentValue = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=37510}"); // UserComment
+                            object userCommentValue = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=37510}"); // UserComment
                             if (userCommentValue == null)
                             {
                                 return string.Empty;
@@ -853,7 +837,7 @@ namespace Micasa
                                 return $"{userCommentValue}";
                             }
                         case Tagnames.GPSVersionIDNm:
-                            object gpsVersionValue = _mdBmMd.GetQuery("/app1/ifd/gps/{ushort=0}"); // GPSVersionID
+                            object gpsVersionValue = _mdBmFrm.GetQuery("/app1/ifd/gps/{ushort=0}"); // GPSVersionID
                             if (gpsVersionValue == null)
                             {
                                 return string.Empty;
@@ -863,7 +847,7 @@ namespace Micasa
                                 return FormatGPSVersionID((byte[])gpsVersionValue);
                             }
                         case Tagnames.EXIFVersionNm:
-                            object exifVersionValue = _mdBmMd.GetQuery("/app1/ifd/exif/{ushort=36864}"); // EXIFVersion
+                            object exifVersionValue = _mdBmFrm.GetQuery("/app1/ifd/exif/{ushort=36864}"); // EXIFVersion
                             if (exifVersionValue == null)
                             {
                                 return string.Empty;
@@ -1281,6 +1265,7 @@ namespace Micasa
             public const string ShutterSpeedValueNm = "ShutterSpeedValue";
             public const string SoftwareNm = "Software";
             public const string SubjectDistanceNm = "SubjectDistance";
+            public const string ThumbnailNm = "Thumbnail";
             public const string UserCommentNm = "UserComment";
             public const string WhiteBalanceNm = "WhiteBalance";
             public const string XResolutionNm = "XResolution";
