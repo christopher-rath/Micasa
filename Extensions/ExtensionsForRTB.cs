@@ -196,6 +196,16 @@ namespace RichTextBoxExtensions
                 rtbCtrl.PageUp();
                 e.Handled = true;
             }
+            else if (key == Key.Down)
+            {
+                rtbCtrl.LineDown();
+                e.Handled = true;
+            }
+            else if (key == Key.Up)
+            {
+                rtbCtrl.LineUp();
+                e.Handled = true;
+            }
         }
     }
 }
