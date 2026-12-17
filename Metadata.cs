@@ -15,6 +15,7 @@ using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Media.Imaging;
+//using Orientation = ExifLibrary.Orientation;
 
 namespace Micasa
 {
@@ -869,6 +870,36 @@ namespace Micasa
                         "GetMetadataValue ({0}): Error opening EXIF image file: {1}", _imgFl, ex.Message));
                     return string.Empty;
                 }
+            }
+        }
+
+        /// <summary>
+        /// Gets the embedded thumbnail image source.
+        /// </summary>
+        /// <remarks>
+        /// The method writes a debug message when the image type is unsupported.
+        /// </remarks>
+        /// <returns>
+        /// The embedded thumbnail, or null when the image type is either unsupported or if no 
+        /// thumbnail is available.
+        /// </returns>
+        public BitmapSource GetThumbnailImageSource()
+        {
+            if (!MiMdSupportedImg(_imgFl))
+            {
+                Debug.WriteLine($"GetThumnailImageSource: '{_imgFl}' is not a supported image type for metadata retrieval.");
+                return null;
+            }
+            else
+            {
+                // The embedded thumbnail is exposed directly on the frame
+                BitmapSource thumbnail = _mdBmDc.Thumbnail;
+
+                if (thumbnail == null)
+                {
+                    thumbnail = _mdBmDc.Frames[0].Thumbnail;
+                }
+                return thumbnail;
             }
         }
 

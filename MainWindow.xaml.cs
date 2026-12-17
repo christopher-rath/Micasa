@@ -577,7 +577,7 @@ namespace Micasa
                 {
                     try
                     {
-                        //Metadata metadata = new Metadata(filename);
+                        Metadata metadata = new(filename);
                         var basename = Path.GetFileName(filename);
                         //FileInfo fileInfo = new FileInfo(filename);
 #pragma warning disable CA1416 // Validate platform compatibility
@@ -619,7 +619,9 @@ namespace Micasa
                         Instance.tbMeteringMode.Text = query.FirstOrDefault().MeteringMode;
                         Instance.tbExposureProgram.Text = query.FirstOrDefault().ExposureProgram;
                         Instance.tbColorSpace.Text = query.FirstOrDefault().ColorSpace;
-                        Instance.tbXResolution.Text = query.FirstOrDefault().XResolution;
+                        // Populate the thumbnail image.
+                        // TODO: Scale the thumbnail to half the width of the grid column.
+                        Instance.imgThumbnail.Source = metadata.GetThumbnailImageSource();
                         Instance.tbYResolution.Text = query.FirstOrDefault().YResolution;
                         Instance.tbResolutionUnit.Text = query.FirstOrDefault().ResolutionUnit;
                         Instance.tbSoftware.Text = query.FirstOrDefault().Software;
