@@ -173,7 +173,26 @@ namespace Micasa
             }
             catch (IOException e)
             {
-                string msg = @"Micasa: Unexpected IOException error opening the Micasa database (" + e.Message + @").";
+                string msg = @"Micasa: Unexpected IOException error opening the Micasa picture database (" + e.Message + @").";
+                MessageBox.Show(msg, "Micasa: Database Open Error", MessageBoxButton.OK, MessageBoxImage.Error,
+                                MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+                this.Close();
+            }
+
+            // Open (or create if it doesn't exist) the Micasa thumbnail database.
+            try
+            {
+                Database.CreateThumbDB();
+            }
+            catch (ArgumentException e)
+            {
+                MessageBox.Show(e.Message, "Micasa: Unexpected ArgumentException Error", MessageBoxButton.OK, MessageBoxImage.Error,
+                                MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+                this.Close();
+            }
+            catch (IOException e)
+            {
+                string msg = @"Micasa: Unexpected IOException error opening the Micasa thumbnail database (" + e.Message + @").";
                 MessageBox.Show(msg, "Micasa: Database Open Error", MessageBoxButton.OK, MessageBoxImage.Error,
                                 MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
                 this.Close();
