@@ -620,6 +620,7 @@ namespace Micasa
                         Instance.tbExposureProgram.Text = query.FirstOrDefault().ExposureProgram;
                         Instance.tbColorSpace.Text = query.FirstOrDefault().ColorSpace;
                         // Populate the thumbnail image.
+                        // TODO: Retrieve the thumbnail from the database instead of the image file.
                         // TODO: Scale the thumbnail to half the width of the grid column.
                         Instance.imgThumbnail.Source = metadata.GetThumbnailImageSource();
                         Instance.tbYResolution.Text = query.FirstOrDefault().YResolution;
@@ -1802,6 +1803,7 @@ namespace Micasa
         // Databases
         public const string sMcAppDataFolder = @"Micasa";
         public const string sMcMicasaDBFileNm = @"Micasa.db";
+        public const string sMcMicasaThumbDBFileNm = @"MicasaThumb.db";
         public const string sMcFoldersColNm = @"Folders";
         public const string sMcPhotosColNm = @"Photos";
 

@@ -12,6 +12,7 @@ using System;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Reflection.Metadata;
 using System.Security.AccessControl;
 using System.Security.Principal;
 
@@ -20,8 +21,8 @@ namespace Micasa
     public class Database
     {
         /// <summary>
-        /// The database is kept in the user's AppData folder.  Since each user has a unique 
-        /// path to their AppData folder, the database path also needs to be calculated at 
+        /// The picture database is kept in the user's AppData folder.  Since each user has a unique 
+        /// path to their AppData folder, the picture database path also needs to be calculated at 
         /// runtime.
         /// </summary>
         public static string DBFilename
@@ -29,6 +30,20 @@ namespace Micasa
             get
             {
                 string[] dbElements = [MainWindow.AppData, Constants.sMcAppDataFolder, Constants.sMcMicasaDBFileNm];
+                return Path.Combine(dbElements);
+            }
+        }
+
+        /// <summary>
+        /// The thumbnail database is kept in the user's AppData folder.  Since each user has a unique 
+        /// path to their AppData folder, the thumbnail database path also needs to be calculated at 
+        /// runtime.
+        /// </summary>
+        public static string ThumbDBFilename
+        {
+            get
+            {
+                string[] dbElements = [MainWindow.AppData, Constants.sMcAppDataFolder, Constants.sMcMicasaThumbDBFileNm];
                 return Path.Combine(dbElements);
             }
         }
@@ -91,6 +106,23 @@ namespace Micasa
                 {
                     PhotoCol.EnsureIndex(x => x.FQFilename);
                     FolderCol.EnsureIndex(x => x.Pathname);
+                }
+                catch (IOException)
+                {
+                    throw;
+                }
+            }
+        }
+
+        public static void CreateThumbDB()
+        {
+            using (var db = new LiteDatabase(ConnectionString(Database.ThumbDBFilename)))
+            {
+                var ThumbCol = db.GetCollection<ThumbsTbl>("Thumbs");
+
+                try
+                {
+                    ThumbCol.EnsureIndex(x => x.ThumbID);
                 }
                 catch (IOException)
                 {
@@ -396,7 +428,8 @@ namespace Micasa
     /// <param name="GPSVersion">The photo's GPS version.</param>
     /// <param name="EXIFVersion">The photo's EXIF version.</param>
     /// <param name="Faces">A JSON object containing the faces in the photo and their locations.</param> 
-    /// <param name="Albums">The list of albums in which this photo is included (JSON object).</param> 
+    /// <param name="Albums">The list of albums in which this photo is included (JSON object).</param>
+    /// <param name="ThumbID">The ID of the photo's thumbnail.</param>
     public class PhotosTbl
     {
         public int Id { get; set; }
@@ -447,5 +480,21 @@ namespace Micasa
         public string EXIFVersion { get; set; }
         public string[] Faces { get; set; }
         public string[] Albums { get; set; }
+        public string ThumbID { get; set; }
+    }
+
+    /// <summary>
+    /// Database containing the thumbnail for each photo in the Photos table.
+    /// </summary>
+    /// <param name="Id">Unique ID number assigned by LiteDB.</param>
+    /// <param name="ThumbID">The ID of the photo's thumbnail.</param>
+    /// <param name="ModifiedDate">The date and time the thumbnail was last modified.</param>
+    /// <param name="Thumb">The thumbnail image data.</param>
+    public class ThumbsTbl
+    {
+        public int Id { get; set; }
+        public string ThumbID { get; set; }
+        public DateTime ModifiedDate { get; set; }
+        public Blob Thumb { get; set; }
     }
 }
