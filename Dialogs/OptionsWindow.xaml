@@ -119,7 +119,8 @@
                         <RowDefinition Height="auto" /> <!--  7 -->
                         <RowDefinition Height="auto" /> <!--  8 -->
                         <RowDefinition Height="auto" /> <!--  9 -->
-                        <RowDefinition Height="*" />    <!-- 10 -->
+                        <RowDefinition Height="auto" /> <!-- 10 -->
+                        <RowDefinition Height="*" />    <!-- 11 -->
                     </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="200" />
@@ -148,26 +149,31 @@
                     <TextBox x:Name="tbExcludeFoldersPath" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Left" Margin="0,5,0,0"
                              VerticalAlignment="Top" Width="580" IsReadOnly="True" BorderThickness="0" />
 
-                    <Label x:Name="lblDatabaseLoc" Grid.Row="5" Grid.Column="0" Content="Database Location: " HorizontalAlignment="Right"
+                    <Label x:Name="lblDatabaseLoc" Grid.Row="5" Grid.Column="0" Content="Photo Database Location: " HorizontalAlignment="Right"
                            Margin="0,0,0,0" VerticalAlignment="Top" />
                     <TextBox x:Name="tbDatabasePath" Grid.Row="5" Grid.Column="1" HorizontalAlignment="Left" Margin="0,5,0,0"
                              VerticalAlignment="Top" Width="580" IsReadOnly="True" BorderThickness="0" />
 
-                    <TextBlock x:Name="tbSavedValues" Grid.Row="6" Grid.Column="0" HorizontalAlignment="Left" Margin="15,10,0,0" Text="Micasa Saved Values" FontWeight="Bold" />
-
-                    <Label x:Name="lblLastSelectedLeftTab" Grid.Row="7" Grid.Column="0" Content="Last Selected Left Tab: " HorizontalAlignment="Right"
+                    <Label x:Name="lblThumbDatabaseLoc" Grid.Row="6" Grid.Column="0" Content="Thumbnail Database Location: " HorizontalAlignment="Right"
                            Margin="0,0,0,0" VerticalAlignment="Top" />
-                    <TextBox x:Name="tbLastSelectedLeftTab" Grid.Row="7" Grid.Column="1" HorizontalAlignment="Left" Margin="0,5,0,0"
+                    <TextBox x:Name="tbThumbDatabasePath" Grid.Row="6" Grid.Column="1" HorizontalAlignment="Left" Margin="0,5,0,0"
                              VerticalAlignment="Top" Width="580" IsReadOnly="True" BorderThickness="0" />
 
-                    <Label x:Name="lblLastSelectedFolder" Grid.Row="8" Grid.Column="0" Content="Last Selected Folder: " HorizontalAlignment="Right"
+                    <TextBlock x:Name="tbSavedValues" Grid.Row="7" Grid.Column="0" HorizontalAlignment="Left" Margin="15,10,0,0" Text="Micasa Saved Values" FontWeight="Bold" />
+
+                    <Label x:Name="lblLastSelectedLeftTab" Grid.Row="8" Grid.Column="0" Content="Last Selected Left Tab: " HorizontalAlignment="Right"
                            Margin="0,0,0,0" VerticalAlignment="Top" />
-                    <TextBox x:Name="tbLastSelectedFolder" Grid.Row="8" Grid.Column="1" HorizontalAlignment="Left" Margin="0,5,0,0"
+                    <TextBox x:Name="tbLastSelectedLeftTab" Grid.Row="8" Grid.Column="1" HorizontalAlignment="Left" Margin="0,5,0,0"
                              VerticalAlignment="Top" Width="580" IsReadOnly="True" BorderThickness="0" />
 
-                    <Label x:Name="lblLastSelectedRightTab" Grid.Row="9" Grid.Column="0" Content="Last Selected Right Tab: " HorizontalAlignment="Right"
+                    <Label x:Name="lblLastSelectedFolder" Grid.Row="9" Grid.Column="0" Content="Last Selected Folder: " HorizontalAlignment="Right"
                            Margin="0,0,0,0" VerticalAlignment="Top" />
-                    <TextBox x:Name="tbLastSelectedRightTab" Grid.Row="9" Grid.Column="1" HorizontalAlignment="Left" Margin="0,5,0,0"
+                    <TextBox x:Name="tbLastSelectedFolder" Grid.Row="9" Grid.Column="1" HorizontalAlignment="Left" Margin="0,5,0,0"
+                             VerticalAlignment="Top" Width="580" IsReadOnly="True" BorderThickness="0" />
+
+                    <Label x:Name="lblLastSelectedRightTab" Grid.Row="10" Grid.Column="0" Content="Last Selected Right Tab: " HorizontalAlignment="Right"
+                           Margin="0,0,0,0" VerticalAlignment="Top" />
+                    <TextBox x:Name="tbLastSelectedRightTab" Grid.Row="10" Grid.Column="1" HorizontalAlignment="Left" Margin="0,5,0,0"
                              VerticalAlignment="Top" Width="580" IsReadOnly="True" BorderThickness="0" />
 
                 </Grid>

@@ -65,6 +65,7 @@ namespace Micasa
             tbLastSelectedLeftTab.Text = Options.Instance.LastSelectedLeftTab;
             tbLastSelectedFolder.Text = Options.Instance.LastSelectedFolder;
             tbLastSelectedRightTab.Text = Options.Instance.LastSelectedRightTab;
+            tbThumbDatabasePath.Text = Database.ThumbDBFilename;
             // File Type Tab
             cbOpFileTypeAvi.IsChecked = Options.Instance.FileTypeAvi;
             cbOpFileTypeBmp.IsChecked = Options.Instance.FileTypeBmp;
@@ -78,7 +79,7 @@ namespace Micasa
             cbOpFileTypePsd.IsChecked = Options.Instance.FileTypePsd;
             cbOpFileTypeNef.IsChecked = Options.Instance.FileTypeNef;
             cbOpFileTypeMov.IsChecked = Options.Instance.FileTypeMov;
-            // Datgabase Tab
+            // Database Tab
             rtbRebuildInstr.SetRtf(Constants.sMcRebuildInstrRTF);
         }
 
