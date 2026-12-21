@@ -26,7 +26,7 @@
         </Grid.ColumnDefinitions>
         <TabControl x:Name="OptionsTabs" HorizontalAlignment="Center" Width="800" 
                     Height="400" Margin="5,5,5,-5" VerticalAlignment="Top" Grid.Row="0">
-            <TabItem Header="General">
+            <TabItem Header="_General">
                 <Grid Background="#FFE5E5E5">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />
@@ -64,7 +64,7 @@
                     </StackPanel>
                 </Grid>
             </TabItem>
-            <TabItem Header="File Types">
+            <TabItem Header="File _Types">
                 <Grid Background="#FFE5E5E5">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />
@@ -106,7 +106,7 @@
                     </StackPanel>
                 </Grid>
             </TabItem>
-            <TabItem Header="Info">
+            <TabItem Header="_Info">
                 <Grid Background="#FFE5E5E5">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" /> <!--  0 -->
@@ -178,7 +178,7 @@
 
                 </Grid>
             </TabItem>
-            <TabItem Header="Database"> <!-- Height="22" VerticalAlignment="Bottom"> -->
+            <TabItem Header="_Database"> <!-- Height="22" VerticalAlignment="Bottom"> -->
                 <Grid Background="#FFE5E5E5">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />
