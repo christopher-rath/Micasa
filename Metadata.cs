@@ -1025,19 +1025,33 @@ namespace Micasa
             return true;
         }
 
-#region Utility Methods
-        public static string GetSensitivityTypeDescription(ushort sensitivityType)
+        #region Utility Methods
+        /// <summary>
+        /// Encodes a bitmap source as PNG image data for storage in the database.
+        /// </summary>
+        /// <remarks>If the image source is NULL then an empty byte array is returned.</remarks>
+        /// <param name="bitmapSource">The bitmap source to encode.</param>
+        /// <returns>A byte array containing the PNG-encoded image.</returns>
+        public static byte[] BitmapSourceToBytes(BitmapSource bitmapSource)
         {
-            return sensitivityType switch
+            // Note: use PngBitmapEncoder to preserve transparency/quality, or
+            //       JpegBitmapEncoder for smaller storage size
+            var encoder = new PngBitmapEncoder();
+            // Update this to an empty byte array if bitmapSource is null
+            if (bitmapSource == null)
             {
-                0 => "Unknown",
-                1 => "ISO Speed",
-                2 => "Recommended Exposure Index (REI)",
-                3 => "ISO Speed and Recommended Exposure Index (REI)",
-                4 => "ISO Speed Latitude (TTL)",
-                5 => "ISO Speed Latitude (Scene)",
-                _ => "Undefined"
-            };
+                return Array.Empty<byte>();
+            }
+            else
+            {
+                encoder.Frames.Add(BitmapFrame.Create(bitmapSource));
+
+                using (var memoryStream = new MemoryStream())
+                {
+                    encoder.Save(memoryStream);
+                    return memoryStream.ToArray();
+                }
+            }
         }
 
         public static string DecodeExposureBias(string exposureBiasValue)
@@ -1200,12 +1214,26 @@ namespace Micasa
             }
         }
 
-    /// <summary>
-    /// Clone the BitmapDecoder into a BitmapEncoder, and return it.
-    /// </summary>
-    /// <param name="decoder">The BitmapDecoder to clone.</param>
-    /// <returns>A JpegBitmapEncoder containing the cloned JPEG image.</returns>
-    private static JpegBitmapEncoder JpegGetEncoderFromDecoder(JpegBitmapDecoder decoder)
+        public static string GetSensitivityTypeDescription(ushort sensitivityType)
+        {
+            return sensitivityType switch
+            {
+                0 => "Unknown",
+                1 => "ISO Speed",
+                2 => "Recommended Exposure Index (REI)",
+                3 => "ISO Speed and Recommended Exposure Index (REI)",
+                4 => "ISO Speed Latitude (TTL)",
+                5 => "ISO Speed Latitude (Scene)",
+                _ => "Undefined"
+            };
+        }
+
+        /// <summary>
+        /// Clone the BitmapDecoder into a BitmapEncoder, and return it.
+        /// </summary>
+        /// <param name="decoder">The BitmapDecoder to clone.</param>
+        /// <returns>A JpegBitmapEncoder containing the cloned JPEG image.</returns>
+        private static JpegBitmapEncoder JpegGetEncoderFromDecoder(JpegBitmapDecoder decoder)
         {
             JpegBitmapEncoder encoder = new JpegBitmapEncoder();
             try
