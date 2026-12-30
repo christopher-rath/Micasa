@@ -68,7 +68,7 @@ namespace Micasa
         }
 
         /// <summary>
-        /// Create the Micasa database.
+        /// Create the Micasa photo database.
         /// 
         /// There is a known issue with LiteDB: LiteDB loses precision when serializes 
         /// DateTime objects (https://github.com/mbdavid/LiteDB/issues/1765).  Specifically,
@@ -114,6 +114,9 @@ namespace Micasa
             }
         }
 
+        /// <summary>
+        /// Create the Micasa thumbnail database.
+        /// </summary>
         public static void CreateThumbDB()
         {
             using (var db = new LiteDatabase(ConnectionString(Database.ThumbDBFilename)))
@@ -204,12 +207,21 @@ namespace Micasa
                 GPSVersion = metadata.GetMetadataValue(Metadata.Tagnames.GPSVersionIDNm),
                 EXIFVersion = metadata.GetMetadataValue(Metadata.Tagnames.EXIFVersionNm),
                 Faces = [""],
-                Albums = [""]
+                Albums = [""],
             };
             var results = pCol.FindOne(x => x.FQFilename.Equals(f, StringComparison.Ordinal));
             // Some code to use as an example in the event that I need the EXIF data.
             //var file = ImageFile.FromFile(f);
             //var caption = file.Properties.Get<ExifAscii>(ExifTag.PNGDescription);
+            ThumbsTbl aThumbnail = new()
+            {
+                ThumbID = aPhoto.Id,
+                ModifiedDate = aPhoto.ModifiedDate,
+                // Read the thumbnail from the photo file using metadata.GetThumbnailImageSource()
+                // and store it in the database as a byte[].
+                Thumb = Metadata.BitmapSourceToBytes(metadata.GetThumbnailImageSource())
+            };
+
             Debug.Print("FileSize: " + aPhoto.FileSize.ToString(invC));
 
             MainStatusBar.Instance.StatusBarMsg = Path.GetFileName(f);
@@ -429,7 +441,6 @@ namespace Micasa
     /// <param name="EXIFVersion">The photo's EXIF version.</param>
     /// <param name="Faces">A JSON object containing the faces in the photo and their locations.</param> 
     /// <param name="Albums">The list of albums in which this photo is included (JSON object).</param>
-    /// <param name="ThumbID">The ID of the photo's thumbnail.</param>
     public class PhotosTbl
     {
         public int Id { get; set; }
@@ -480,7 +491,6 @@ namespace Micasa
         public string EXIFVersion { get; set; }
         public string[] Faces { get; set; }
         public string[] Albums { get; set; }
-        public string ThumbID { get; set; }
     }
 
     /// <summary>
@@ -493,8 +503,8 @@ namespace Micasa
     public class ThumbsTbl
     {
         public int Id { get; set; }
-        public string ThumbID { get; set; }
+        public int ThumbID { get; set; }
         public DateTime ModifiedDate { get; set; }
-        public Blob Thumb { get; set; }
+        public byte[] Thumb { get; set; }
     }
 }

@@ -48,6 +48,7 @@ namespace Micasa
         private TreeViewItem SelectedItem = null;
         private ILiteCollection<PhotosTbl> PhotoCol = null;
         private ILiteCollection<FoldersTbl> FolderCol = null;
+        private ILiteCollection<ThumbsTbl> ThumbCol = null;
         private string SelectedPhotoCaptionSaved = string.Empty;
         private string SelectedPhotoPathSaved = string.Empty;
         private bool IsSelectedPhotoCaptionEdited = false;
@@ -228,6 +229,7 @@ namespace Micasa
             // open it and get the PhotoCol collection for use later.
             var db = new LiteDatabase(Database.ConnectionString(Database.DBFilename));
             Instance.PhotoCol = db.GetCollection<PhotosTbl>(Constants.sMcPhotosColNm);
+            Instance.ThumbCol = db.GetCollection<ThumbsTbl>(Constants.sMcThumbsColNm);
         }
 
         #region GetterSetters
@@ -594,6 +596,7 @@ namespace Micasa
                 }
                 else
                 {
+                    
                     try
                     {
                         Metadata metadata = new(filename);
@@ -1825,6 +1828,7 @@ namespace Micasa
         public const string sMcMicasaThumbDBFileNm = @"MicasaThumb.db";
         public const string sMcFoldersColNm = @"Folders";
         public const string sMcPhotosColNm = @"Photos";
+        public const string sMcThumbsColNm = @"Thumbs";
 
         // Date to use when no date (or an invalid date) is found.  Note: C# doesn't
         // support DateTime constants so we've coded a readonly object.
