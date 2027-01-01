@@ -186,7 +186,7 @@ namespace Micasa
                 LensModel = metadata.GetMetadataValue(Metadata.Tagnames.LensModelNm),
                 FocalLength = metadata.GetMetadataValue(Metadata.Tagnames.FocalLengthNm),
                 FocalLength35mm = metadata.GetMetadataValue(Metadata.Tagnames.FocalLengthIn35mmFilmNm),
-                ExposureTime = metadata.GetMetadataValue(Metadata.Tagnames.ExposureTimeNm),
+                ExposureTime = Metadata.DecodeExposureValue(metadata.GetMetadataValue(Metadata.Tagnames.ExposureTimeNm)),
                 Aperture = metadata.GetMetadataValue(Metadata.Tagnames.ApertureValueNm),
                 FNumber = metadata.GetMetadataValue(Metadata.Tagnames.FNumberNm),
                 Distance = metadata.GetMetadataValue(Metadata.Tagnames.SubjectDistanceNm),
