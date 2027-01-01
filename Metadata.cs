@@ -350,14 +350,9 @@ namespace Micasa
                                     }
                                     else
                                     {
-                                        if (focalLength.Value.Denominator == 1)
-                                        {
-                                            return $"{focalLength.Value.Numerator}";
-                                        }
-                                        else
-                                        {
-                                            return $"{focalLength.Value.Numerator}/{focalLength.Value.Denominator}";
-                                        }
+                                        var focalLengthValue = (double)focalLength.Value.Numerator / focalLength.Value.Denominator;
+
+                                        return $"{focalLengthValue}";
                                     }
                                 }
                             }
