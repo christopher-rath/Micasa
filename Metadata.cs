@@ -2,7 +2,7 @@
 // Micasa -- Your Photo Home -- A lightweight photo organiser & editor.
 // Author: Christopher Rath <christopher@rath.ca>
 // Archived at: http://rath.ca/
-// Copyright 2021-2026 © Christopher Rath
+// Copyright 2021-2027 © Christopher Rath
 // Distributed under the GNU Lesser General Public License v2.1
 //     (see the About–→Terms menu item for the license text).
 // Warranty: None, see the license.
@@ -883,7 +883,11 @@ namespace Micasa
         /// The embedded thumbnail, or null when the image type is either unsupported or if no 
         /// thumbnail is available.
         /// </returns>
+#pragma warning disable CA1822 // Mark members as static
+                               // If this method is marked static then the method cannot be called 
+                               // from the MainWindow class.
         public BitmapSource GetThumbnailImageSource()
+#pragma warning restore CA1822 // Mark members as static
         {
             if (!MiMdSupportedImg(_imgFl))
             {
