@@ -1105,38 +1105,60 @@ namespace Micasa
             };
         }
 
+        /// <summary>
+        /// Decodes an EXIF exposure value (which is expressed as a fractional shutter speed) into
+        /// a human-readable form.  For example "45553/200000000" is decoded to "1/4399" seconds.
+        /// </summary>
+        /// <remarks>
+        /// Values of at least one second use a decimal seconds suffix; values below one second
+        /// use reciprocal form.
+        /// </remarks>
+        /// <param name="value">The exposure value to decode, in numerator/denominator format.</param>
+        /// <returns>
+        /// The decoded exposure duration in seconds or reciprocal form, or an empty string
+        /// when the value is invalid.
+        /// </returns>
         public static string DecodeExposureValue(string value)
         {
             if (string.IsNullOrWhiteSpace(value))
-                return "";
-
-            string[] parts = value.Split('/');
-
-            if (parts.Length != 2)
-                return "";
-
-            if (!double.TryParse(parts[0], NumberStyles.Float,
-                                 CultureInfo.InvariantCulture, out double numerator))
-                return "";
-
-            if (!double.TryParse(parts[1], NumberStyles.Float,
-                                 CultureInfo.InvariantCulture, out double denominator))
-                return "";
-
-            if (denominator == 0 || numerator <= 0)
-                return "";
-
-            double seconds = numerator / denominator;
-
-            if (seconds >= 1)
             {
-                return seconds.ToString("0.###", CultureInfo.InvariantCulture) + "s";
+                return "";
             }
+            else
+            {
+                string[] parts = value.Split('/');
 
-            long reciprocal = (long)Math.Round(1 / seconds,
-                                              MidpointRounding.AwayFromZero);
+                if (parts.Length == 2)
+                {
+                    double numerator, denominator;
 
-            return $"1/{reciprocal}";
+                    if (double.TryParse(parts[0], NumberStyles.Float,
+                                         CultureInfo.InvariantCulture, out numerator))
+                    {
+                        if (double.TryParse(parts[1], NumberStyles.Float,
+                                             CultureInfo.InvariantCulture, out denominator))
+                        {
+                            if (!(denominator == 0 || numerator <= 0))
+                            {
+                                double seconds = numerator / denominator;
+
+                                if (seconds >= 1)
+                                {
+                                    return seconds.ToString("0.###", CultureInfo.InvariantCulture) + "s";
+                                }
+                                else
+                                {
+                                    long reciprocal = (long)Math.Round(1 / seconds,
+                                                                      MidpointRounding.AwayFromZero);
+
+                                    return $"1/{reciprocal}";
+                                }
+                            }
+                        }
+                    }
+                }
+                return "";
+            }
         }
 
         public static string DecodeFlashBits(string flashValue)
