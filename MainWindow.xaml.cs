@@ -633,7 +633,6 @@ namespace Micasa
                         Instance.tbFocalLength.Text = $"{query.FirstOrDefault().FocalLength} mm";
                         Instance.tbFocalLength35mm.Text = $"{query.FirstOrDefault().FocalLength35mm} mm";
                         Instance.tbExposureTime.Text = $"{DecodeExposureValue(query.FirstOrDefault().ExposureTime)} s";
-                        //Instance.tbExposureTime.Text = $"{query.FirstOrDefault().ExposureTime} s";
                         Instance.tbAperture.Text = query.FirstOrDefault().Aperture;
                         Instance.tbFNumber.Text = $"f/{query.FirstOrDefault().FNumber}";
                         Instance.tbDistance.Text = $"{query.FirstOrDefault().Distance} m";
