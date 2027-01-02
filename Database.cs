@@ -405,6 +405,7 @@ namespace Micasa
         public string Picture { get; set; }
         public string Caption { get; set; }
         public string FileType { get; set; }
+        public string ThumbID { get; set; }
         public string FQFilename { get; set; }
         public string Pathname { get; set; }
         public long FileSize { get; set; }
