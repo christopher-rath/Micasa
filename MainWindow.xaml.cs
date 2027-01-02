@@ -48,7 +48,6 @@ namespace Micasa
         private TreeViewItem SelectedItem = null;
         private ILiteCollection<PhotosTbl> PhotoCol = null;
         private ILiteCollection<FoldersTbl> FolderCol = null;
-        private ILiteCollection<ThumbsTbl> ThumbCol = null;
         private string SelectedPhotoCaptionSaved = string.Empty;
         private string SelectedPhotoPathSaved = string.Empty;
         private bool IsSelectedPhotoCaptionEdited = false;
@@ -180,25 +179,6 @@ namespace Micasa
                 this.Close();
             }
 
-            // Open (or create if it doesn't exist) the Micasa thumbnail database.
-            try
-            {
-                Database.CreateThumbDB();
-            }
-            catch (ArgumentException e)
-            {
-                MessageBox.Show(e.Message, "Micasa: Unexpected ArgumentException Error", MessageBoxButton.OK, MessageBoxImage.Error,
-                                MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
-                this.Close();
-            }
-            catch (IOException e)
-            {
-                string msg = @"Micasa: Unexpected IOException error opening the Micasa thumbnail database (" + e.Message + @").";
-                MessageBox.Show(msg, "Micasa: Database Open Error", MessageBoxButton.OK, MessageBoxImage.Error,
-                                MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
-                this.Close();
-            }
-
             // Start the new/updated/deleted picture scanner.
             try
             {
@@ -229,7 +209,6 @@ namespace Micasa
             // open it and get the PhotoCol collection for use later.
             var db = new LiteDatabase(Database.ConnectionString(Database.DBFilename));
             Instance.PhotoCol = db.GetCollection<PhotosTbl>(Constants.sMcPhotosColNm);
-            Instance.ThumbCol = db.GetCollection<ThumbsTbl>(Constants.sMcThumbsColNm);
         }
 
         #region GetterSetters

@@ -35,20 +35,6 @@ namespace Micasa
         }
 
         /// <summary>
-        /// The thumbnail database is kept in the user's AppData folder.  Since each user has a unique 
-        /// path to their AppData folder, the thumbnail database path also needs to be calculated at 
-        /// runtime.
-        /// </summary>
-        public static string ThumbDBFilename
-        {
-            get
-            {
-                string[] dbElements = [MainWindow.AppData, Constants.sMcAppDataFolder, Constants.sMcMicasaThumbDBFileNm];
-                return Path.Combine(dbElements);
-            }
-        }
-
-        /// <summary>
         /// Construct the connection string to be used to open the Micasa database files.
         /// We want to ensure that the files are always opened in "shared" mode; so, we
         /// use this method to ensure all database files are opened consistently.
@@ -106,26 +92,6 @@ namespace Micasa
                 {
                     PhotoCol.EnsureIndex(x => x.FQFilename);
                     FolderCol.EnsureIndex(x => x.Pathname);
-                }
-                catch (IOException)
-                {
-                    throw;
-                }
-            }
-        }
-
-        /// <summary>
-        /// Create the Micasa thumbnail database.
-        /// </summary>
-        public static void CreateThumbDB()
-        {
-            using (var db = new LiteDatabase(ConnectionString(Database.ThumbDBFilename)))
-            {
-                var ThumbCol = db.GetCollection<ThumbsTbl>("Thumbs");
-
-                try
-                {
-                    ThumbCol.EnsureIndex(x => x.ThumbID);
                 }
                 catch (IOException)
                 {
@@ -213,14 +179,6 @@ namespace Micasa
             // Some code to use as an example in the event that I need the EXIF data.
             //var file = ImageFile.FromFile(f);
             //var caption = file.Properties.Get<ExifAscii>(ExifTag.PNGDescription);
-            ThumbsTbl aThumbnail = new()
-            {
-                ThumbID = aPhoto.Id,
-                ModifiedDate = aPhoto.ModifiedDate,
-                // Read the thumbnail from the photo file using metadata.GetThumbnailImageSource()
-                // and store it in the database as a byte[].
-                Thumb = Metadata.BitmapSourceToBytes(metadata.GetThumbnailImageSource())
-            };
 
             Debug.Print("FileSize: " + aPhoto.FileSize.ToString(invC));
 
@@ -491,20 +449,5 @@ namespace Micasa
         public string EXIFVersion { get; set; }
         public string[] Faces { get; set; }
         public string[] Albums { get; set; }
-    }
-
-    /// <summary>
-    /// Database containing the thumbnail for each photo in the Photos table.
-    /// </summary>
-    /// <param name="Id">Unique ID number assigned by LiteDB.</param>
-    /// <param name="ThumbID">The ID of the photo's thumbnail.</param>
-    /// <param name="ModifiedDate">The date and time the thumbnail was last modified.</param>
-    /// <param name="Thumb">The thumbnail image data.</param>
-    public class ThumbsTbl
-    {
-        public int Id { get; set; }
-        public int ThumbID { get; set; }
-        public DateTime ModifiedDate { get; set; }
-        public byte[] Thumb { get; set; }
     }
 }

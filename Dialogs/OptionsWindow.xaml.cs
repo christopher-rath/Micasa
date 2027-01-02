@@ -65,7 +65,6 @@ namespace Micasa
             tbLastSelectedLeftTab.Text = Options.Instance.LastSelectedLeftTab;
             tbLastSelectedFolder.Text = Options.Instance.LastSelectedFolder;
             tbLastSelectedRightTab.Text = Options.Instance.LastSelectedRightTab;
-            tbThumbDatabasePath.Text = Database.ThumbDBFilename;
             // File Type Tab
             cbOpFileTypeAvi.IsChecked = Options.Instance.FileTypeAvi;
             cbOpFileTypeBmp.IsChecked = Options.Instance.FileTypeBmp;
